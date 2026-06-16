@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
         updatesList: document.getElementById('updates-list'),
         emptyState: document.getElementById('empty-state'),
         resetFiltersBtn: document.getElementById('reset-filters-btn'),
+        exportCsvBtn: document.getElementById('export-csv-btn'),
         
         // Tweet Modal
         tweetModal: document.getElementById('tweet-modal'),
@@ -302,10 +303,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span class="card-date">${item.date}</span>
                 </div>
                 <div class="card-actions">
-                    <button class="card-btn copy-btn" title="Copy update link" data-id="${item.id}">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    <button class="card-btn copy-btn" title="Copy to clipboard" data-id="${item.id}">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                         </svg>
                     </button>
                     <button class="card-btn tweet-btn btn-tweet" title="Tweet this update" data-id="${item.id}">
@@ -324,7 +325,8 @@ document.addEventListener('DOMContentLoaded', () => {
         // Bind copy button click
         card.querySelector('.copy-btn').addEventListener('click', (e) => {
             e.stopPropagation();
-            copyToClipboard(item.link, 'Release note link copied to clipboard!');
+            const copyText = `BigQuery Release Note - ${item.date}\n[Category: ${item.category}]\n\n${item.text}\n\nRead more: ${item.link}`;
+            copyToClipboard(copyText, 'Release details copied to clipboard!');
         });
 
         // Bind tweet button click
@@ -490,6 +492,53 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    function exportToCSV() {
+        if (state.filteredReleases.length === 0) {
+            showToast('No updates to export.', 'error');
+            return;
+        }
+
+        const headers = ['Date', 'Category', 'Description', 'Link'];
+        const rows = state.filteredReleases.map(item => [
+            item.date,
+            item.category,
+            item.text,
+            item.link
+        ]);
+
+        const csvContent = [
+            headers.join(','),
+            ...rows.map(row => row.map(val => {
+                const escaped = String(val).replace(/"/g, '""');
+                return `"${escaped}"`;
+            }).join(','))
+        ].join('\n');
+
+        // Create a download link
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        
+        // Format filename with active filters if possible
+        let filename = 'bigquery_release_notes';
+        if (state.activeCategory !== 'all') {
+            filename += `_${state.activeCategory.toLowerCase()}`;
+        }
+        if (state.searchQuery.trim() !== '') {
+            filename += `_search`;
+        }
+        filename += '.csv';
+
+        link.setAttribute('href', url);
+        link.setAttribute('download', filename);
+        link.style.visibility = 'hidden';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        showToast(`Exported ${state.filteredReleases.length} updates to CSV!`, 'success');
+    }
+
     // -----------------------------------------
     // EVENT LISTENERS BINDING
     // -----------------------------------------
@@ -498,6 +547,9 @@ document.addEventListener('DOMContentLoaded', () => {
     elements.refreshBtn.addEventListener('click', () => {
         fetchReleases(true);
     });
+
+    // Export to CSV button click
+    elements.exportCsvBtn.addEventListener('click', exportToCSV);
 
     // Search input changes
     elements.searchInput.addEventListener('input', (e) => {
