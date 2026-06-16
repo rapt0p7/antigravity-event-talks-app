@@ -41,7 +41,10 @@ document.addEventListener('DOMContentLoaded', () => {
         tweetPreviewText: document.getElementById('tweet-preview-text'),
         
         // Toast
-        toastContainer: document.getElementById('toast-container')
+        toastContainer: document.getElementById('toast-container'),
+        
+        // Theme Toggle
+        themeToggleBtn: document.getElementById('theme-toggle-btn')
     };
 
     // Category count elements
@@ -539,6 +542,42 @@ document.addEventListener('DOMContentLoaded', () => {
         showToast(`Exported ${state.filteredReleases.length} updates to CSV!`, 'success');
     }
 
+    // Theme Management
+    function initTheme() {
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-theme');
+            setThemeIcon('light');
+        } else {
+            document.body.classList.remove('light-theme');
+            setThemeIcon('dark');
+        }
+    }
+
+    function toggleTheme() {
+        if (document.body.classList.contains('light-theme')) {
+            document.body.classList.remove('light-theme');
+            localStorage.setItem('theme', 'dark');
+            setThemeIcon('dark');
+            showToast('Dark theme activated!', 'info');
+        } else {
+            document.body.classList.add('light-theme');
+            localStorage.setItem('theme', 'light');
+            setThemeIcon('light');
+            showToast('Light theme activated!', 'info');
+        }
+    }
+
+    function setThemeIcon(theme) {
+        const themeIcon = document.getElementById('theme-icon');
+        if (!themeIcon) return;
+        
+        const sunIconPath = `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`;
+        const moonIconPath = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+        
+        themeIcon.innerHTML = theme === 'light' ? sunIconPath : moonIconPath;
+    }
+
     // -----------------------------------------
     // EVENT LISTENERS BINDING
     // -----------------------------------------
@@ -550,6 +589,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Export to CSV button click
     elements.exportCsvBtn.addEventListener('click', exportToCSV);
+
+    // Theme Toggle click
+    elements.themeToggleBtn.addEventListener('click', toggleTheme);
 
     // Search input changes
     elements.searchInput.addEventListener('input', (e) => {
@@ -620,5 +662,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // -----------------------------------------
     // INITIAL LOAD
     // -----------------------------------------
+    initTheme();
     fetchReleases(false);
 });

@@ -1179,3 +1179,129 @@ body {
         border-radius: 0;
     }
 }
+
+/* -----------------------------------------
+   LIGHT THEME OVERRIDES
+   ----------------------------------------- */
+body.light-theme {
+    --bg-base: #f1f5f9;              /* Slate 100 */
+    --bg-surface: #ffffff;           /* White */
+    --bg-surface-hover: #f8fafc;     /* Slate 50 */
+    --bg-surface-elevated: #e2e8f0;  /* Slate 200 */
+    
+    --border-color: rgba(15, 23, 42, 0.08);
+    --border-hover: rgba(15, 23, 42, 0.16);
+    
+    /* Brand Accents */
+    --color-primary: #2563eb;      /* Darker Google Blue */
+    --color-primary-glow: rgba(37, 99, 235, 0.15);
+    
+    /* Category Colors - Tweak backgrounds for light mode readability */
+    --color-feature-bg: rgba(16, 185, 129, 0.08);
+    --color-feature-border: rgba(16, 185, 129, 0.25);
+    
+    --color-issue-bg: rgba(244, 63, 94, 0.08);
+    --color-issue-border: rgba(244, 63, 94, 0.25);
+    
+    --color-change-bg: rgba(245, 158, 11, 0.08);
+    --color-change-border: rgba(245, 158, 11, 0.25);
+    
+    --color-deprecation-bg: rgba(168, 85, 247, 0.08);
+    --color-deprecation-border: rgba(168, 85, 247, 0.25);
+    
+    --color-general-bg: rgba(100, 116, 139, 0.08);
+    --color-general-border: rgba(100, 116, 139, 0.25);
+
+    /* Text Colors */
+    --text-primary: #0f172a;       /* Slate 900 */
+    --text-secondary: #475569;     /* Slate 600 */
+    --text-muted: #64748b;         /* Slate 500 */
+    --text-link: #1d4ed8;          /* Blue 700 */
+    
+    --shadow-glow: 0 0 20px 0 rgba(37, 99, 235, 0.05);
+}
+
+/* Light Theme Element Fixes */
+body.light-theme .brand-logo {
+    filter: drop-shadow(0 0 2px rgba(66, 133, 244, 0.1));
+}
+
+body.light-theme .card-body code {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #c2410c; /* Darker orange for readability */
+}
+
+body.light-theme .tweet-preview-source {
+    background: #f8fafc;
+}
+
+body.light-theme .tweet-input-wrapper textarea {
+    background: #ffffff;
+    border-color: #cbd5e1;
+}
+
+body.light-theme .modal-overlay {
+    background: rgba(15, 23, 42, 0.4);
+}
+
+body.light-theme .modal-footer {
+    background: #f8fafc;
+}
+
+body.light-theme .card-btn:hover {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+body.light-theme .cat-filter:hover {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+body.light-theme .cat-filter.active {
+    background: #e2e8f0;
+}
+
+body.light-theme .cat-filter .count {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+body.light-theme .cat-filter.active .count {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .search-clear:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+body.light-theme .logo-wrapper {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+body.light-theme .update-status {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+body.light-theme .btn-tweet {
+    background-color: #f8fafc;
+    color: #0f1419;
+    border-color: #cbd5e1;
+}
+
+body.light-theme .btn-tweet:hover {
+    background-color: #e2e8f0;
+    border-color: #94a3b8;
+}
+
+body.light-theme #submit-tweet-btn {
+    background-color: #0f1419;
+    color: #ffffff;
+}
+
+body.light-theme #submit-tweet-btn:hover {
+    background-color: #272c30;
+}
+
+/* Page transitions */
+body, .release-card, .sidebar-section, .app-header, .app-footer, .card-btn, .cat-filter, textarea, input, select {
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
